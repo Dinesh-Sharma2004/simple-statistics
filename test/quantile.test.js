@@ -27,8 +27,10 @@ describe("quantile", function () {
         assert.equal(ss.quantile(rand2, 0.5), ss.median(rand2));
     });
 
-    assert.throws(function () {
-        ss.quantile([], 0.5);
+    it("rejects an empty sample", function () {
+        assert.throws(function () {
+            ss.quantile([], 0.5);
+        });
     });
 
     it("test odd-value case", function () {

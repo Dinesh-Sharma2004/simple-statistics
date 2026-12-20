@@ -3,8 +3,10 @@ import { describe, it } from "node:test";
 import * as ss from "../index.js";
 
 describe("min", function () {
-    assert.throws(function () {
-        ss.min([]);
+    it("rejects an empty sample", function () {
+        assert.throws(function () {
+            ss.min([]);
+        });
     });
     it("can get the minimum of one number", function () {
         assert.equal(ss.min([1]), 1);
@@ -27,8 +29,10 @@ describe("min", function () {
 });
 
 describe("max", function () {
-    assert.throws(function () {
-        ss.max([]);
+    it("rejects an empty sample", function () {
+        assert.throws(function () {
+            ss.max([]);
+        });
     });
     it("can get the maximum of three numbers", function () {
         assert.equal(ss.max([1, 7, -1000]), 7);
@@ -47,8 +51,10 @@ describe("max", function () {
 });
 
 describe("extent", function () {
-    assert.throws(function () {
-        ss.extent([]);
+    it("rejects an empty sample", function () {
+        assert.throws(function () {
+            ss.extent([]);
+        });
     });
     it("can get the extent of one number", function () {
         assert.deepEqual(ss.extent([1]), [1, 1]);
