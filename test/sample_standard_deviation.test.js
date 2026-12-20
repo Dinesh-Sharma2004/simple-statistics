@@ -14,7 +14,9 @@ describe("sampleStandardDeviation", function () {
         );
     });
 
-    assert.throws(function () {
-        ss.sampleStandardDeviation([]);
+    it("rejects an empty sample", function () {
+        assert.throws(function () {
+            ss.sampleStandardDeviation([]);
+        });
     });
 });

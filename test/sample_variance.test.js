@@ -26,11 +26,15 @@ describe("sample variance", function () {
         assert.equal(rnd(ss.sampleVariance([1, 1])), 0);
     });
 
-    assert.throws(function () {
-        ss.sampleVariance([1]);
+    it("rejects a single observation", function () {
+        assert.throws(function () {
+            ss.sampleVariance([1]);
+        });
     });
 
-    assert.throws(function () {
-        ss.sampleVariance([]);
+    it("rejects an empty sample", function () {
+        assert.throws(function () {
+            ss.sampleVariance([]);
+        });
     });
 });

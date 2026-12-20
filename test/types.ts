@@ -5,7 +5,7 @@ ss.combineMeans(5, 3, 4, 3); // => 4.5
 ss.combineVariances(14 / 3, 5, 3, 8 / 3, 4, 3); // => 47 / 12
 ss.geometricMean([1.8, 1.166666, 1.428571]);
 ss.jenks([1.8, 1.166666, 1.428571], 2);
-ss.harmonicMean([2, 3]).toFixed(2); // => '2.40'
+checkFixed(ss.harmonicMean([2, 3]).toFixed(2)); // => '2.40'
 ss.mean([0, 10]); // => 5
 ss.median([10, 2, 5, 100, 2, 1]); // => 3.5
 ss.medianSorted([10, 2, 5, 100, 2, 1]); // => 52.5
@@ -24,15 +24,15 @@ var data1019 = [
     2, 2, 2, 2, 2, 2, 3, 3, 3, 3
 ];
 ss.chiSquaredGoodnessOfFit(data1019, ss.poissonDistribution, 0.05); //= false
-ss.chiSquaredDistributionTable[60][0.99];
+checkNumber(ss.chiSquaredDistributionTable[60][0.99]);
 ss.chunk([1, 2, 3, 4, 5, 6], 2);
 ss.ckmeans([-1, 2, -1, 2, 4, 5, 6, -1, 2, -1], 3);
 ss.ckmeansBreaks([-1, 2, -1, 2, 4, 5, 6, -1, 2, -1], 3); // => [-1, 2, 4, 6]
 ss.combinationsReplacement([1, 2], 2); // => [[1, 1], [1, 2], [2, 2]]
 ss.combinations([1, 2, 3], 2); // => [[1,2], [1,3], [2,3]]
 ss.equalIntervalBreaks([1, 2, 3, 4, 5, 6], 4); // => [1, 2.25, 3.5, 4.75, 6]
-ss.errorFunction(1).toFixed(2); // => '0.84'
-ss.epsilon;
+checkFixed(ss.errorFunction(1).toFixed(2)); // => '0.84'
+checkNumber(ss.epsilon);
 ss.factorial(5); // => 120
 ss.interquartileRange([0, 1, 2, 3]); // => 2
 var l = ss.linearRegressionLine(
@@ -92,11 +92,13 @@ ss.rSquared(samples, regressionLine); // = 1 this line is a perfect fit
 ss.reservoirSample([1, 2, 3, 4], 2);
 ss.reservoirSample([1, 2, 3, 4], 2, Math.random);
 ss.rootMeanSquare([-1, 1, -1, 1]); // => 1
-ss.sampleCorrelation([1, 2, 3, 4, 5, 6], [2, 2, 3, 4, 5, 60]).toFixed(2);
+checkFixed(
+    ss.sampleCorrelation([1, 2, 3, 4, 5, 6], [2, 2, 3, 4, 5, 60]).toFixed(2)
+);
 ss.sampleCovariance([1, 2, 3, 4, 5, 6], [6, 5, 4, 3, 2, 1]); // => -3.5
 ss.sampleKurtosis([1, 2, 2, 3, 5]); // => 1.4555765595463122
 ss.sampleSkewness([2, 4, 6, 3, 1]); // => 0.590128656384365
-ss.sampleStandardDeviation([2, 4, 4, 4, 5, 5, 7, 9]).toFixed(2);
+checkFixed(ss.sampleStandardDeviation([2, 4, 4, 4, 5, 5, 7, 9]).toFixed(2));
 ss.sampleVariance([1, 2, 3, 4, 5]); // => 2.5
 ss.sampleWithReplacement([1, 2, 3, 4], 2);
 ss.sampleWithReplacement([1, 2, 3, 4], 2, Math.random);
@@ -118,8 +120,20 @@ ss.sumNthPowerDeviations([1, 2, 3]);
 ss.sumSimple([1, 2, 3]); // => 6
 ss.sum([1, 2, 3]); // => 6
 ss.tTestTwoSample([1, 2, 3, 4], [3, 4, 5, 6], 0); // => -2.1908902300206643
-ss.tTest([1, 2, 3, 4, 5, 6], 3.385).toFixed(2); // => '0.16'
+checkFixed(ss.tTest([1, 2, 3, 4, 5, 6], 3.385).toFixed(2)); // => '0.16'
 ss.uniqueCountSorted([1, 2, 3]); // => 3
 ss.uniqueCountSorted([1, 1, 1]); // => 1
 ss.variance([1, 2, 3, 4, 5, 6]); // => 2.9166666666666665
 ss.zScore(78, 80, 5); // => -0.4
+
+function checkFixed(value: string): void {
+    if (!/^-?\d+\.\d{2}$/.test(value)) {
+        throw new TypeError("Expected a two-decimal string");
+    }
+}
+
+function checkNumber(value: number): void {
+    if (!Number.isFinite(value)) {
+        throw new TypeError("Expected a finite number");
+    }
+}
